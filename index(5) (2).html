@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#18231d" name="theme-color"/>
+<title>MISSION: DEFENCE</title>
+<style>
+:root{--bg:#101813;--panel:#1a261f;--panel2:#223128;--line:#35463a;--olive:#9cab68;--sand:#d7d0b6;--muted:#aab5a8;--white:#f3f3e9;--red:#c87968;--green:#9cab68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#26372a 0,#101813 42%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:22px 5vw 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#101813dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px}.emblem{width:44px;height:44px;border:1px solid var(--olive);border-radius:50%;display:grid;place-items:center;color:var(--olive);font-size:22px}
+h1{font-size:20px;letter-spacing:2px;margin:0}.sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+.tag{font-size:10px;letter-spacing:1.5px;color:var(--olive);border:1px solid var(--line);padding:8px 10px;border-radius:4px}
+main{max-width:1120px;margin:auto;padding:28px 5vw 60px}
+.eyebrow{color:var(--olive);font-size:11px;letter-spacing:2px;font-weight:bold}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+h2{font-size:clamp(25px,5vw,38px);margin:8px 0}.date{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:17px}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px}.stat strong{display:block;font-size:27px;margin-top:9px;color:var(--sand)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.card{margin-bottom:14px}
+.card h3{margin:0 0 15px;font-size:15px;letter-spacing:.5px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{background:var(--olive);color:#172018;border:0;border-radius:5px;padding:10px 13px;font-weight:bold;cursor:pointer;font-size:12px}
+button.secondary{background:transparent;color:var(--sand);border:1px solid var(--line)}button.danger{background:transparent;color:#e2a397;border:1px solid #79534d}
+input,select,textarea{width:100%;background:#111a14;color:var(--white);border:1px solid var(--line);border-radius:5px;padding:11px;font:inherit;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--olive)}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #314036}.task:last-child{border:0}.task input{width:17px;height:17px;accent-color:var(--olive)}.task label{flex:1;font-size:13px}.task.done label{text-decoration:line-through;color:#8b998d}
+.pill{font-size:10px;color:var(--olive);border:1px solid var(--line);padding:4px 7px;border-radius:20px}
+.progress{height:8px;background:#101813;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--olive);width:0%;transition:width .25s}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}.question{padding:12px 0;border-bottom:1px solid var(--line)}.question p{font-size:13px;line-height:1.5}.options{display:grid;gap:7px}.options label{font-size:12px;color:var(--sand);display:flex;gap:8px;align-items:center}.options input{width:auto}
+.result{padding:10px;background:#26372a;border-radius:5px;color:var(--sand);font-size:13px;margin-top:10px}
+.reportline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+footer{text-align:center;color:#879487;font-size:10px;letter-spacing:1px;padding:25px}
+.notice{border-left:3px solid var(--olive);padding:10px 12px;background:#202d24;color:var(--muted);font-size:11px;line-height:1.6;margin:14px 0}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header{position:static}}
+@media(max-width:400px){.formrow{grid-template-columns:1fr}}
+
+.nav{max-width:1120px;margin:auto;padding:12px 5vw;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line);background:#101813}.navbtn{white-space:nowrap;background:transparent;color:var(--sand);border:1px solid var(--line)}.navbtn.active{background:var(--olive);color:#172018;border-color:var(--olive)}.page{display:none}.page.active{display:block}.resource{padding:12px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}.resource a{color:var(--olive);font-weight:bold;text-decoration:none}.resource a:hover{text-decoration:underline}#materialList{margin-top:14px}.material{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.material a{color:var(--olive);font-weight:bold;overflow-wrap:anywhere}.material small{display:block;color:var(--muted);margin-top:4px}.material button{flex-shrink:0}@media(max-width:760px){.nav{position:sticky;top:0;z-index:4}.navbtn{font-size:11px;padding:9px 10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="emblem">✦</div><div><h1>MISSION: DEFENCE</h1><div class="sub">PERSONAL PREPARATION COMMAND</div></div></div>
+<div class="tag">V3.0 · SHARED PREPARATION</div>
+</header><nav aria-label="Main navigation" class="nav"><button class="navbtn active" onclick="showPage('dashboard')" type="button">Dashboard</button><button class="navbtn" onclick="showPage('daily')" type="button">Daily Mission</button><button class="navbtn" onclick="showPage('materials')" type="button">Study Materials</button><button class="navbtn" onclick="showPage('tests')" type="button">Mock Tests</button><button class="navbtn" onclick="showPage('progress')" type="button">Progress</button><button class="navbtn" onclick="showPage('shared')" type="button">Shared Progress</button></nav>
+<main><section class="page active" id="page-dashboard"><section class="hero">
+<div><div class="eyebrow">DISCIPLINE · CONSISTENCY · PROGRESS</div><h2>Preparation Dashboard</h2><div class="date" id="today"></div></div>
+<button class="secondary" onclick="exportData()">EXPORT MY PROGRESS ↓</button>
+</section><section class="card" id="cloudCard">
+<div class="cardhead"><h3>00 / CLOUD ACCOUNT &amp; SHARING</h3><span class="pill" id="cloudStatus">NOT SIGNED IN</span></div>
+<div class="notice">Sign in with your own account. To view Aravind’s progress, give him your account ID; he signs in to his own account and adds your ID under Trusted person. Never share passwords.</div>
+<div id="authArea">
+<div class="formrow"><input autocomplete="username" id="authEmail" placeholder="Email address" type="email"/><input autocomplete="current-password" id="authPassword" placeholder="Password (6+ characters)" type="password"/></div>
+<div class="formrow"><button onclick="createAccount()">CREATE ACCOUNT</button><button class="secondary" onclick="signInAccount()">SIGN IN</button></div>
+<div aria-live="polite" class="muted" id="authMessage"></div>
+</div>
+<div id="signedArea" style="display:none">
+<div class="muted">Signed in as <b id="signedEmail"></b></div>
+<div class="muted" style="margin:6px 0">Your account ID — send this to Aravind so he can share his progress with you:</div>
+<input aria-label="Your account ID" id="myUid" readonly=""/>
+<div class="formrow"><input id="shareUid" placeholder="Account ID allowed to view MY progress"/><button onclick="addShare()">GRANT ACCESS TO MY PROGRESS</button></div>
+<div aria-live="polite" class="muted" id="shareMessage">This gives the entered account access to YOUR progress. To see Aravind’s progress, he must add YOUR account ID in his account.</div>
+<button class="secondary" onclick="signOutAccount()">SIGN OUT</button>
+</div>
+
+</section><section class="grid">
+<div class="stat"><small>TASKS COMPLETED TODAY</small><strong id="doneStat">0/0</strong></div>
+<div class="stat"><small>OVERALL COMPLETION</small><strong id="rateStat">0%</strong></div>
+<div class="stat"><small>TESTS ATTEMPTED</small><strong id="testStat">0</strong></div>
+<div class="stat"><small>AVERAGE TEST SCORE</small><strong id="avgStat">—</strong></div>
+</section></section><section class="page" id="page-daily"><div class="card">
+<div class="cardhead"><h3>01 / DAILY MISSION</h3><span class="pill" id="dayLabel">TODAY</span></div>
+<div class="muted">Add realistic tasks around work and personal commitments. Tick them off when completed.</div>
+<div class="formrow"><input id="taskInput" placeholder="e.g. Revise strength of materials"/><select id="taskCategory"><option>Mechanical</option><option>Aptitude</option><option>Reasoning</option><option>English</option><option>General Knowledge</option><option>Fitness</option><option>Other</option></select></div>
+<button onclick="addTask()">+ ADD TASK</button>
+<div class="progress"><div class="bar" id="dayBar"></div></div><div class="muted" id="dayProgress">No tasks added yet.</div>
+<div id="taskList"></div>
+</div></section><section class="page" id="page-materials"><div class="card"><h3>STUDY MATERIALS LIBRARY</h3><p class="muted">Save useful official links, notes, PDFs, and learning resources for your own preparation. Add only links you trust.</p><div class="formrow"><input id="materialTitle" placeholder="Resource title (e.g. Army GD syllabus)"/><input id="materialUrl" inputmode="url" placeholder="https://..." type="url"/></div><div class="formrow"><select id="materialCategory"><option value="General">General</option><option value="Army">Army</option><option value="Navy">Navy</option><option value="Air Force">Air Force</option><option value="Aptitude">Aptitude</option><option value="Reasoning">Reasoning</option><option value="English">English</option><option value="Current Affairs">Current Affairs</option><option value="Technical">Technical</option></select><button onclick="addMaterial()" type="button">+ ADD RESOURCE</button></div><div id="materialList"></div></div><div class="card" id="adminPanel" style="display:none"><div class="cardhead"><h3>ADMIN / PUBLISHED STUDY MATERIALS</h3><span class="pill">ADMIN ONLY</span></div><p class="muted">Resources published here are visible to every signed-in student.</p><div class="formrow"><input id="adminMaterialTitle" placeholder="Resource title"/><input id="adminMaterialUrl" type="url" placeholder="https://..."/></div><div class="formrow"><select id="adminMaterialCategory"><option>General</option><option>Army</option><option>Navy</option><option>Air Force</option><option>Aptitude</option><option>Reasoning</option><option>English</option><option>Current Affairs</option><option>Technical</option></select><button onclick="publishMaterial()" type="button">PUBLISH FOR STUDENTS</button></div></div><div class="card"><h3>RESOURCES PUBLISHED BY ADMIN</h3><p class="muted">These resources are shared with all signed-in students.</p><div id="publishedMaterialList" class="muted">Sign in to view published resources.</div></div><div class="card"><h3>OFFICIAL STARTING POINTS</h3><div class="resource"><a href="https://joinindianarmy.nic.in/" rel="noopener noreferrer" target="_blank">Join Indian Army</a><div class="muted">Army recruitment notices and candidate information</div></div><div class="resource"><a href="https://upsc.gov.in/" rel="noopener noreferrer" target="_blank">UPSC</a><div class="muted">Official UPSC notifications and examinations</div></div><div class="resource"><a href="https://www.drdo.gov.in/" rel="noopener noreferrer" target="_blank">DRDO</a><div class="muted">Defence research organisation information and careers</div></div></div></section><section class="page" id="page-tests"><div class="card">
+<div class="cardhead"><h3>02 / QUICK KNOWLEDGE TEST</h3><span class="pill">SAMPLE QUIZ</span></div>
+<div class="muted">A starter quiz. Questions are for practice only, not an official recruitment assessment.</div>
+<div id="quiz"></div><button onclick="submitQuiz()">SUBMIT TEST</button><div id="quizResult"></div>
+</div></section><section class="page" id="page-progress"><div class="card">
+<h3>03 / WEEKLY AFTER-ACTION REVIEW</h3>
+<div class="muted">A short self-review helps identify what to improve next week.</div>
+<textarea id="reflection" placeholder="What went well? What needs more practice?" rows="4"></textarea>
+<button onclick="saveReflection()" style="margin-top:9px">SAVE REVIEW</button>
+<div class="muted" id="reflectionStatus" style="margin-top:8px"></div>
+</div><div class="card">
+<h3>04 / PERFORMANCE LOG</h3>
+<div id="history"><div class="empty">No tests recorded yet.</div></div>
+</div><div class="card">
+<h3>05 / DATA &amp; SHARING</h3>
+<div class="notice">Your progress is linked to your signed-in account when cloud sync is active. Export a backup periodically. Reset only affects this device.</div>
+<button class="secondary" onclick="document.getElementById('importFile').click()">IMPORT PROGRESS ↑</button>
+<input accept="application/json" id="importFile" onchange="importData(event)" style="display:none" type="file"/>
+<button class="danger" onclick="resetData()" style="margin-left:6px">RESET LOCAL DATA</button>
+</div></section><section class="page" id="page-shared"><div class="notice">Only accounts that explicitly add your account ID can share their progress with you. You can revoke sharing from their account at any time.</div><div id="sharedArea" class="card" style="">
+<h3>PROGRESS SHARED WITH ME</h3><div class="muted" id="sharedList">No shared progress found yet.</div>
+</div></section><div class="notice"><b>Important:</b> This is an independent study planner, not an official Army, DRDO, or government recruitment platform. Always verify eligibility and vacancies on official recruitment websites.</div></main>
+<footer>MISSION: DEFENCE · YOUR PREPARATION, YOUR PROGRESS</footer>
+<script>
+const KEY='mission_defence_v1';
+const todayKey=new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem(KEY)||'{"tasks":{},"tests":[],"reflections":{}}');
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const questions=[
+ {q:'Which property describes a material’s resistance to indentation?',o:['Ductility','Hardness','Malleability','Elasticity'],a:1,cat:'Mechanical'},
+ {q:'A component is subjected to a tensile load. Which stress is developed?',o:['Compressive','Shear','Tensile','Torsional'],a:2,cat:'Mechanical'},
+ {q:'If 5 machines produce 50 parts in 2 hours, how many parts do 10 similar machines produce in 2 hours?',o:['50','75','100','125'],a:2,cat:'Aptitude'},
+ {q:'Choose the closest meaning of “consistent”.',o:['Irregular','Steady','Rare','Unclear'],a:1,cat:'English'},
+ {q:'Which organisation is India’s defence research and development agency?',o:['ISRO','DRDO','SEBI','NITI Aayog'],a:1,cat:'General Knowledge'}
+];
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function tasks(){return data.tasks[todayKey]||[]}
+function addTask(){let v=document.getElementById('taskInput').value.trim();if(!v)return;data.tasks[todayKey]=tasks().concat([{id:Date.now(),text:v,cat:document.getElementById('taskCategory').value,done:false}]);document.getElementById('taskInput').value='';save()}
+function toggleTask(id){data.tasks[todayKey]=tasks().map(t=>t.id===id?{...t,done:!t.done}:t);save()}
+function removeTask(id){data.tasks[todayKey]=tasks().filter(t=>t.id!==id);save()}
+function renderTasks(){let arr=tasks();let el=document.getElementById('taskList');el.innerHTML=arr.length?arr.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><label>${esc(t.text)} <span class="pill">${esc(t.cat)}</span></label><button class="danger" style="padding:5px 8px" onclick="removeTask(${t.id})">×</button></div>`).join(''):'<div class="empty">No tasks yet. Add the first mission above.</div>';let done=arr.filter(t=>t.done).length;document.getElementById('doneStat').textContent=done+'/'+arr.length;document.getElementById('dayBar').style.width=(arr.length?done/arr.length*100:0)+'%';document.getElementById('dayProgress').textContent=arr.length?`${done} of ${arr.length} tasks completed today.`:'No tasks added yet.'}
+function renderStats(){let all=Object.values(data.tasks).flat();let done=all.filter(t=>t.done).length;document.getElementById('rateStat').textContent=(all.length?Math.round(done/all.length*100):0)+'%';document.getElementById('testStat').textContent=data.tests.length;document.getElementById('avgStat').textContent=data.tests.length?Math.round(data.tests.reduce((s,t)=>s+t.score,0)/data.tests.length)+'%':'—';document.getElementById('history').innerHTML=data.tests.length?data.tests.slice(-6).reverse().map(t=>`<div class="reportline"><span>${esc(t.date)} · ${esc(t.label)}</span><b>${t.score}%</b></div>`).join(''):'<div class="empty">No tests recorded yet.</div>'}
+function renderQuiz(){document.getElementById('quiz').innerHTML=questions.map((q,i)=>`<div class="question"><p><b>${i+1}.</b> ${q.q}</p><div class="options">${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}</div></div>`).join('')}
+function submitQuiz(){let score=0,answered=0;questions.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(a){answered++;if(+a.value===q.a)score++}});if(!answered){document.getElementById('quizResult').innerHTML='<div class="result">Choose at least one answer before submitting.</div>';return}let pct=Math.round(score/questions.length*100);data.tests.push({date:new Date().toLocaleDateString(),label:'Starter quiz',score:pct,correct:score,total:questions.length,answered});save();document.getElementById('quizResult').innerHTML=`<div class="result">Score: <b>${score}/${questions.length}</b> (${pct}%). ${answered<questions.length?'Some questions were left unanswered.':''}</div>`}
+function saveReflection(){data.reflections[todayKey]=document.getElementById('reflection').value;save();document.getElementById('reflectionStatus').textContent=cloudUser?'Review saved and syncing to cloud.':'Review saved on this device.'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mission-defence-progress.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.tests)throw Error();data=x;save();alert('Progress imported successfully.')}catch{alert('This file is not a valid Mission: Defence backup.')}};r.readAsText(f)}
+function resetData(){if(confirm('Delete all progress saved in this browser? This cannot be undone.')){data={tasks:{},tests:[],reflections:{}};save();document.getElementById('reflection').value=''}}
+function addMaterial(){
+ const title=document.getElementById('materialTitle').value.trim();
+ const rawUrl=document.getElementById('materialUrl').value.trim();
+ const category=document.getElementById('materialCategory').value;
+ if(!title||!rawUrl){alert('Enter a title and a resource link.');return;}
+ let url;try{url=new URL(rawUrl);if(!['http:','https:'].includes(url.protocol))throw Error();}catch{alert('Enter a valid http or https link.');return;}
+ if(!Array.isArray(data.materials))data.materials=[];
+ data.materials.push({id:Date.now(),title,url:url.href,category});
+ document.getElementById('materialTitle').value='';document.getElementById('materialUrl').value='';save();
+}
+function removeMaterial(id){data.materials=(data.materials||[]).filter(x=>x.id!==id);save();}
+function renderMaterials(){const el=document.getElementById('materialList');if(!el)return;const arr=data.materials||[];el.innerHTML=arr.length?arr.map(m=>`<div class="material"><div><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.title)}</a><small>${esc(m.category||'General')}</small></div><button class="danger" onclick="removeMaterial(${Number(m.id)})">REMOVE</button></div>`).join(''):'<div class="empty">No saved resources yet. Add your first resource above.</div>';}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')===`showPage('${name}')`));window.scrollTo({top:0,behavior:'smooth'});}
+function render(){renderTasks();renderStats();renderMaterials();if(data.reflections[todayKey])document.getElementById('reflection').value=data.reflections[todayKey]}
+renderQuiz();render();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+// MISSION: DEFENCE V2 Firebase connection
+const firebaseConfig = {
+  apiKey: "AIzaSyCjOZKE9cpSn5PKwMgzMnRrqN0U6YrhsGU",
+  authDomain: "mission-defence.firebaseapp.com",
+  projectId: "mission-defence",
+  storageBucket: "mission-defence.firebasestorage.app",
+  messagingSenderId: "622048066990",
+  appId: "1:622048066990:web:7076bd4d25136595aa5c3f"
+};
+let cloudUser = null;
+let cloudDb = null;
+let sharedUnsubscribe = null;
+const ADMIN_EMAIL = 'varnask2008@gmail.com';
+let isAdmin = false;
+let publishedMaterialsUnsubscribe = null;
+try {
+  firebase.initializeApp(firebaseConfig);
+  cloudDb = firebase.firestore();
+  firebase.auth().onAuthStateChanged(async user => {
+    cloudUser = user || null;
+    isAdmin = !!(user && (user.email || '').toLowerCase() === ADMIN_EMAIL);
+    document.getElementById('adminPanel').style.display = isAdmin ? 'block' : 'none';
+    document.getElementById('authArea').style.display = user ? 'none' : 'block';
+    document.getElementById('signedArea').style.display = user ? 'block' : 'none';
+    document.getElementById('sharedArea').style.display = user ? 'block' : 'none';
+    document.getElementById('cloudStatus').textContent = user ? 'SIGNED IN' : 'NOT SIGNED IN';
+    if (user) {
+      document.getElementById('signedEmail').textContent = user.email || 'Account';
+      document.getElementById('myUid').value = user.uid;
+      await loadOwnCloudData();
+      listenToSharedProgress();
+      listenToPublishedMaterials();
+    } else {
+      if (sharedUnsubscribe) sharedUnsubscribe();
+      if (publishedMaterialsUnsubscribe) publishedMaterialsUnsubscribe();
+      document.getElementById('sharedList').textContent = 'Sign in to see progress shared with you.';
+    }
+  });
+} catch (e) {
+  document.getElementById('authMessage').textContent = 'Firebase could not start. Check the Firebase web app configuration.';
+}
+function authMessage(msg) { document.getElementById('authMessage').textContent = msg; }
+async function createAccount() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  if (!email || password.length < 6) return authMessage('Enter an email and a password with at least 6 characters.');
+  try { await firebase.auth().createUserWithEmailAndPassword(email, password); authMessage('Account created.'); }
+  catch(e) { authMessage(authError(e)); }
+}
+async function signInAccount() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  if (!email || !password) return authMessage('Enter your email and password.');
+  try { await firebase.auth().signInWithEmailAndPassword(email, password); authMessage('Signed in.'); }
+  catch(e) { authMessage(authError(e)); }
+}
+async function signOutAccount() { if (sharedUnsubscribe) sharedUnsubscribe(); await firebase.auth().signOut(); }
+function authError(e) {
+  const messages = {'auth/email-already-in-use':'This email already has an account. Sign in instead.','auth/invalid-email':'Check the email address.','auth/weak-password':'Choose a stronger password with at least 6 characters.','auth/user-not-found':'No account found. Create an account first.','auth/wrong-password':'Password is incorrect.','auth/invalid-credential':'Email or password is incorrect.','auth/too-many-requests':'Too many attempts. Try again later.'};
+  return messages[e.code] || 'Could not complete this action. Check your connection and try again.';
+}
+async function loadOwnCloudData() {
+  try {
+    const ref = cloudDb.collection('users').doc(cloudUser.uid);
+    const snap = await ref.get();
+    if (snap.exists && snap.data().data) {
+      data = snap.data().data;
+      if (!Array.isArray(data.materials)) data.materials = [];
+      localStorage.setItem(KEY, JSON.stringify(data));
+      render();
+      document.getElementById('cloudStatus').textContent = 'CLOUD SYNCED';
+    } else {
+      await ref.set({email:cloudUser.email || '', data:data, sharedWith:[], updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      document.getElementById('cloudStatus').textContent = 'CLOUD READY';
+    }
+  } catch(e) { document.getElementById('cloudStatus').textContent = 'SYNC ERROR'; authMessage('Cloud access is not ready yet. Ask the site owner to apply the Firestore security rules before using sync.'); }
+}
+// Keep the original local save behaviour and add cloud sync when signed in.
+const localSave = save;
+window.save = function() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  render();
+  if (cloudUser && cloudDb) cloudDb.collection('users').doc(cloudUser.uid).set({email:cloudUser.email || '',data:data,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+    .then(()=>document.getElementById('cloudStatus').textContent='CLOUD SYNCED')
+    .catch(()=>document.getElementById('cloudStatus').textContent='SYNC ERROR');
+};
+
+function listenToPublishedMaterials() {
+  if (publishedMaterialsUnsubscribe) publishedMaterialsUnsubscribe();
+  publishedMaterialsUnsubscribe = cloudDb.collection('publishedMaterials').orderBy('createdAt','desc').onSnapshot(snapshot => {
+    const el = document.getElementById('publishedMaterialList');
+    if (snapshot.empty) { el.textContent = 'No materials published by Admin yet.'; return; }
+    el.innerHTML = '';
+    snapshot.forEach(doc => {
+      const m = doc.data();
+      const row = document.createElement('div'); row.className = 'material';
+      const info = document.createElement('div');
+      const a = document.createElement('a'); a.href = m.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = m.title || 'Study resource';
+      const small = document.createElement('small'); small.textContent = m.category || 'General';
+      info.appendChild(a); info.appendChild(small); row.appendChild(info);
+      if (isAdmin) { const del = document.createElement('button'); del.className = 'danger'; del.textContent = 'REMOVE'; del.onclick = () => deletePublishedMaterial(doc.id); row.appendChild(del); }
+      el.appendChild(row);
+    });
+  }, () => { document.getElementById('publishedMaterialList').textContent = 'Could not load published materials. Check Firestore rules.'; });
+}
+async function publishMaterial() {
+  if (!isAdmin || !cloudUser) return alert('Admin access required.');
+  const title = document.getElementById('adminMaterialTitle').value.trim();
+  const rawUrl = document.getElementById('adminMaterialUrl').value.trim();
+  let url; try { url = new URL(rawUrl); if (!['http:','https:'].includes(url.protocol)) throw Error(); } catch { return alert('Enter a valid http or https link.'); }
+  if (!title) return alert('Enter a resource title.');
+  try {
+    await cloudDb.collection('publishedMaterials').add({title, url:url.href, category:document.getElementById('adminMaterialCategory').value, createdBy:cloudUser.email, createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    document.getElementById('adminMaterialTitle').value = ''; document.getElementById('adminMaterialUrl').value = '';
+    alert('Resource published for students.');
+  } catch(e) { alert('Publish failed. Apply the new Firestore security rules first.'); }
+}
+async function deletePublishedMaterial(id) {
+  if (!isAdmin || !confirm('Remove this published resource for all students?')) return;
+  try { await cloudDb.collection('publishedMaterials').doc(id).delete(); }
+  catch(e) { alert('Could not remove this resource. Check Firestore security rules.'); }
+}
+
+async function addShare() {
+  const uid = document.getElementById('shareUid').value.trim();
+  const msg = document.getElementById('shareMessage');
+  if (!uid || uid === cloudUser.uid) { msg.textContent = 'Enter another person’s account ID.'; return; }
+  try {
+    const ref = cloudDb.collection('users').doc(cloudUser.uid);
+    const snap = await ref.get();
+    const existing = snap.exists && Array.isArray(snap.data().sharedWith) ? snap.data().sharedWith : [];
+    if (existing.includes(uid)) { msg.textContent = 'This account already has access.'; return; }
+    await ref.set({sharedWith:existing.concat(uid),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    document.getElementById('shareUid').value = '';
+    msg.textContent = 'Sharing enabled for that account. They can now view your progress.';
+  } catch(e) { msg.textContent = 'Could not share yet. Firestore security rules must be configured first.'; }
+}
+function listenToSharedProgress() {
+  if (sharedUnsubscribe) sharedUnsubscribe();
+  sharedUnsubscribe = cloudDb.collection('users').where('sharedWith','array-contains',cloudUser.uid).onSnapshot(snapshot => {
+    const el = document.getElementById('sharedList');
+    if (snapshot.empty) { el.textContent = 'No one has shared progress with you yet.'; return; }
+    el.innerHTML = '';
+    snapshot.forEach(doc => {
+      const d = doc.data(); const progress = d.data || {tasks:{},tests:[]};
+      const allTasks = Object.values(progress.tasks || {}).flat();
+      const done = allTasks.filter(t=>t.done).length;
+      const tests = progress.tests || [];
+      const card = document.createElement('div'); card.className='notice';
+      const heading = document.createElement('b'); heading.textContent = d.email || 'Shared account';
+      const detail = document.createElement('div'); detail.textContent = `Tasks completed: ${done}/${allTasks.length} · Tests attempted: ${tests.length}`;
+      const testDetail = document.createElement('div'); testDetail.textContent = tests.length ? 'Recent scores: ' + tests.slice(-5).map(t => `${t.label || 'Test'} ${t.score}%`).join(' · ') : 'No tests recorded yet.';
+      card.appendChild(heading); card.appendChild(detail); card.appendChild(testDetail); el.appendChild(card);
+    });
+  }, () => { document.getElementById('sharedList').textContent = 'Shared progress is unavailable until Firestore security rules are configured.'; });
+}
+</script>
+</body></html>
