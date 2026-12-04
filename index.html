@@ -5,6 +5,14 @@
 
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#18231f">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("service-worker.js");
+  });
+}
+</script>
   
 </style></head><body>
 <header><div class="brand"><div class="logo">✦</div><div><h1>MISSION: DEFENCE</h1><small>PERSONAL PREPARATION COMMAND</small></div></div><div class="row"><div class="role" id="rolePill">SECURE ACCESS</div><button id="logoutBtn" class="secondary hidden" onclick="signOut()">SIGN OUT</button></div></header>
