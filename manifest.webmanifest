@@ -1,0 +1,12 @@
+{
+  "id": "/MISSION-DEFENCE-/",
+  "name": "MISSION: DEFENCE",
+  "short_name": "MISSION DEFENCE",
+  "description": "Defence Exam Preparation and Progress Tracker",
+  "start_url": "/MISSION-DEFENCE-/",
+  "scope": "/MISSION-DEFENCE-/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#18231f",
+  "background_color": "#ffffff"
+}
